@@ -3,7 +3,7 @@
 
 const config = {
     // Change this to your Vercel deployment URL after deploying
-    production: 'https://your-project.vercel.app/api',
+    production: 'https://apsf.vercel.app/api',
     development: 'http://localhost:5000/api'
 };
 
