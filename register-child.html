@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche d'inscription - APSF Culture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1.5rem 3rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0a2540;
+        }
+
+        .back-link {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            color: #0a2540;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #0a2540;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #0066cc;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #0a2540;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .radio-option input[type="radio"] {
+            width: auto;
+            cursor: pointer;
+        }
+
+        .radio-option label {
+            margin-bottom: 0;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1.2rem;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+        }
+
+        .btn-primary:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.3);
+        }
+
+        .btn-primary:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .success-message {
+            background: #efe;
+            color: #3c3;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .info-box {
+            background: #f0f7ff;
+            border-left: 4px solid #0066cc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .info-box h4 {
+            color: #0a2540;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .required-field::after {
+            content: " *";
+            color: #dc2626;
+        }
+
+        .attestation-text {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: #334155;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .payment-option {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option:hover {
+            border-color: #0066cc;
+            background: #f0f7ff;
+        }
+
+        .payment-option input[type="radio"] {
+            margin-right: 0.75rem;
+        }
+
+        .payment-option label {
+            margin-bottom: 0;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .payment-description {
+            margin-left: 1.75rem;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .signature-section {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            color: #856404;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 2rem 1.5rem;
+            }
+
+            .form-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .form-row, .form-row-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .radio-group {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">APSF Culture</div>
+            <a href="dashboard.html" class="back-link">← Retour au tableau de bord</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">Fiche d'inscription</h1>
+        <p class="page-subtitle">Remplissez soigneusement tous les champs de ce formulaire</p>
+
+        <div class="info-box">
+            <h4>📋 Informations importantes</h4>
+            <p>Les champs marqués d'un astérisque (*) sont obligatoires. Assurez-vous de fournir des informations exactes et complètes.</p>
+        </div>
+
+        <div class="form-container">
+            <div class="error-message" id="errorMessage"></div>
+            <div class="success-message" id="successMessage"></div>
+
+            <form id="registerForm">
+                <!-- INFORMATIONS DE L'ENFANT -->
+                <div class="form-section">
+                    <h2 class="section-title">Informations de l'enfant</h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="childLastName" class="required-field">Nom</label>
+                            <input type="text" id="childLastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="childFirstName" class="required-field">Prénom</label>
+                            <input type="text" id="childFirstName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row-3">
+                        <div class="form-group">
+                            <label for="dateOfBirth" class="required-field">Date de naissance</label>
+                            <input type="date" id="dateOfBirth" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Âge</label>
+                            <input type="text" id="age" readonly style="background: #f8fafc;">
+                        </div>
+                        <div class="form-group">
+                            <label for="gender" class="required-field">Sexe</label>
+                            <select id="gender" required>
+                                <option value="">Sélectionnez...</option>
+                                <option value="Garçon">Garçon</option>
+                                <option value="Fille">Fille</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="childAddress" class="required-field">Adresse</label>
+                        <input type="text" id="childAddress" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="childPostalCode" class="required-field">Code Postal</label>
+                            <input type="text" id="childPostalCode" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="childCity" class="required-field">Commune</label>
+                            <input type="text" id="childCity" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doctorName">Nom du médecin traitant</label>
+                        <input type="text" id="doctorName">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="observations">Observations (allergies, asthme...)</label>
+                        <textarea id="observations" placeholder="Indiquez toute information médicale importante..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="childPhoto">Photo récente de l'enfant (optionnel)</label>
+                        <input type="file" id="childPhoto" accept="image/*">
+                        <p style="font-size: 0.85rem; color: #64748b; margin-top: 0.5rem;">Format accepté : JPG, PNG. Taille maximale : 5MB</p>
+                    </div>
+                </div>
+
+                <!-- RESPONSABLE LÉGAL 1 -->
+                <div class="form-section">
+                    <h2 class="section-title">Responsable légal 1</h2>
+
+                    <div class="form-group">
+                        <label class="required-field">Type de responsable</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="parent1TypeMere" name="parent1Type" value="Mère" required>
+                                <label for="parent1TypeMere">Mère</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="parent1TypePere" name="parent1Type" value="Père">
+                                <label for="parent1TypePere">Père</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="parent1TypeAutre" name="parent1Type" value="Autre">
+                                <label for="parent1TypeAutre">Autre</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parent1FamilyStatus" class="required-field">Situation familiale</label>
+                        <select id="parent1FamilyStatus" required>
+                            <option value="">Sélectionnez...</option>
+                            <option value="Marié(e)">Marié(e)</option>
+                            <option value="Vie maritale">Vie maritale</option>
+                            <option value="PACS">PACS</option>
+                            <option value="Divorcé(e)">Divorcé(e)</option>
+                            <option value="Célibataire">Célibataire</option>
+                            <option value="Veuf(ve)">Veuf(ve)</option>
+                            <option value="Séparé(e)">Séparé(e)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="parent1LastName" class="required-field">Nom</label>
+                            <input type="text" id="parent1LastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="parent1FirstName" class="required-field">Prénom</label>
+                            <input type="text" id="parent1FirstName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parent1Address" class="required-field">Adresse</label>
+                        <input type="text" id="parent1Address" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="parent1PostalCode" class="required-field">Code Postal</label>
+                            <input type="text" id="parent1PostalCode" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="parent1City" class="required-field">Commune</label>
+                            <input type="text" id="parent1City" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="parent1Mobile" class="required-field">Téléphone Portable</label>
+                            <input type="tel" id="parent1Mobile" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="parent1WorkPhone">Téléphone Travail</label>
+                            <input type="tel" id="parent1WorkPhone">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parent1Email" class="required-field">Adresse Mail</label>
+                        <input type="email" id="parent1Email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required-field">Autorité parentale</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="parent1AuthorityYes" name="parent1Authority" value="Oui" required>
+                                <label for="parent1AuthorityYes">Oui</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="parent1AuthorityNo" name="parent1Authority" value="Non">
+                                <label for="parent1AuthorityNo">Non</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RESPONSABLE LÉGAL 2 -->
+                <div class="form-section">
+                    <h2 class="section-title">Responsable légal 2</h2>
+
+                    <div class="form-group">
+                        <label>Type de responsable</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="parent2TypeMere" name="parent2Type" value="Mère">
+                                <label for="parent2TypeMere">Mère</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="parent2TypePere" name="parent2Type" value="Père">
+                                <label for="parent2TypePere">Père</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="parent2TypeAutre" name="parent2Type" value="Autre">
+                                <label for="parent2TypeAutre">Autre</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parent2FamilyStatus">Situation familiale</label>
+                        <select id="parent2FamilyStatus">
+                            <option value="">Sélectionnez...</option>
+                            <option value="Marié(e)">Marié(e)</option>
+                            <option value="Vie maritale">Vie maritale</option>
+                            <option value="PACS">PACS</option>
+                            <option value="Divorcé(e)">Divorcé(e)</option>
+                            <option value="Célibataire">Célibataire</option>
+                            <option value="Veuf(ve)">Veuf(ve)</option>
+                            <option value="Séparé(e)">Séparé(e)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="parent2LastName">Nom</label>
+                            <input type="text" id="parent2LastName">
+                        </div>
+                        <div class="form-group">
+                            <label for="parent2FirstName">Prénom</label>
+                            <input type="text" id="parent2FirstName">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parent2Address">Adresse</label>
+                        <input type="text" id="parent2Address">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="parent2PostalCode">Code Postal</label>
+                            <input type="text" id="parent2PostalCode">
+                        </div>
+                        <div class="form-group">
+                            <label for="parent2City">Commune</label>
+                            <input type="text" id="parent2City">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="parent2Mobile">Téléphone Portable</label>
+                            <input type="tel" id="parent2Mobile">
+                        </div>
+                        <div class="form-group">
+                            <label for="parent2WorkPhone">Téléphone Travail</label>
+                            <input type="tel" id="parent2WorkPhone">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parent2Email">Adresse Mail</label>
+                        <input type="email" id="parent2Email">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Autorité parentale</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="parent2AuthorityYes" name="parent2Authority" value="Oui">
+                                <label for="parent2AuthorityYes">Oui</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="parent2AuthorityNo" name="parent2Authority" value="Non">
+                                <label for="parent2AuthorityNo">Non</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AUTORISATIONS -->
+                <div class="form-section">
+                    <h2 class="section-title">Autorisations</h2>
+
+                    <div class="form-group">
+                        <label class="required-field">L'enfant peut-il rentrer au domicile seul après les séances ?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="canLeaveAloneYes" name="canLeaveAlone" value="Oui" required>
+                                <label for="canLeaveAloneYes">Oui</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="canLeaveAloneNo" name="canLeaveAlone" value="Non">
+                                <label for="canLeaveAloneNo">Non</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required-field">Autorisez-vous l'association à prendre et diffuser des photos et vidéos de votre enfant sur nos supports de communication (réseaux sociaux, journaux locaux, flyers...) ?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="photoRightsYes" name="photoRights" value="Oui" required>
+                                <label for="photoRightsYes">Oui</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="photoRightsNo" name="photoRights" value="Non">
+                                <label for="photoRightsNo">Non</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required-field">Votre enfant bénéficie-t-il d'une assurance extra-scolaire ou responsabilité civile ? (Joindre copie au dossier)</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="insuranceYes" name="insurance" value="Oui" required>
+                                <label for="insuranceYes">Oui</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="insuranceNo" name="insurance" value="Non">
+                                <label for="insuranceNo">Non</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PERSONNES À PRÉVENIR EN CAS D'URGENCE -->
+                <div class="form-section">
+                    <h2 class="section-title">Personnes à prévenir en cas d'urgence</h2>
+                    <p style="color: #64748b; margin-bottom: 1.5rem;">Si les parents ne sont pas joignables (2 personnes obligatoirement)</p>
+
+                    <h4 style="color: #0a2540; margin-bottom: 1rem;">Personne 1</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="emergency1Name" class="required-field">Nom et Prénom</label>
+                            <input type="text" id="emergency1Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="emergency1Phone" class="required-field">Numéro de téléphone</label>
+                            <input type="tel" id="emergency1Phone" required>
+                        </div>
+                    </div>
+
+                    <h4 style="color: #0a2540; margin-bottom: 1rem; margin-top: 2rem;">Personne 2</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="emergency2Name" class="required-field">Nom et Prénom</label>
+                            <input type="text" id="emergency2Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="emergency2Phone" class="required-field">Numéro de téléphone</label>
+                            <input type="tel" id="emergency2Phone" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ATTESTATION SUR L'HONNEUR -->
+                <div class="form-section">
+                    <h2 class="section-title">Attestation sur l'honneur</h2>
+
+                    <div class="attestation-text">
+                        Je soussigné(e), certifie l'exactitude des renseignements complétés par mes soins dans ce dossier et m'engage à signaler immédiatement toute modification à l'APSF.
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="attestationLastName" class="required-field">Nom</label>
+                            <input type="text" id="attestationLastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="attestationFirstName" class="required-field">Prénom</label>
+                            <input type="text" id="attestationFirstName" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TARIFICATION -->
+                <div class="form-section">
+                    <h2 class="section-title">Tarification</h2>
+
+                    <div class="info-box">
+                        <h4>💰 Frais d'inscription : 25€</h4>
+                        <p>Les frais d'inscription sont à régler une seule fois lors de la première inscription.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memberType" class="required-field">Type d'adhésion</label>
+                        <select id="memberType" required>
+                            <option value="">Sélectionnez...</option>
+                            <option value="Adhérent">Adhérent - 18€/mois par enfant</option>
+                            <option value="Non Adhérent">Non Adhérent - 25€/mois par enfant</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tarif mensuel pour cet enfant</label>
+                        <input type="text" id="monthlyFeeDisplay" readonly
+                            style="background: #f8fafc; color: #0066cc; font-weight: 700; font-size: 1.4rem;" placeholder="Sélectionnez le type d'adhésion">
+                    </div>
+
+                    <div style="background: #f0f7ff; padding: 1.5rem; border-radius: 8px; margin-top: 1rem;">
+                        <p style="color: #0a2540; font-weight: 600; margin-bottom: 0.5rem;">📝 Tarifs dégressifs disponibles :</p>
+                        <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6;">
+                            <strong>Adhérents :</strong> 2 enfants = 36€/mois, 3 enfants = 49€/mois, 4+ enfants = 59€/mois<br>
+                            <strong>Non Adhérents :</strong> 2 enfants = 50€/mois, 3 enfants = 70€/mois, 4+ enfants = 85€/mois<br>
+                            <em style="font-size: 0.9rem;">Les tarifs dégressifs s'appliquent automatiquement si vous inscrivez plusieurs enfants.</em>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- MODE DE RÈGLEMENT -->
+                <div class="form-section">
+                    <h2 class="section-title">Mode de règlement choisi</h2>
+
+                    <div class="payment-options">
+                        <div class="payment-option">
+                            <input type="radio" id="paymentCash" name="paymentMethod" value="Espèces" required>
+                            <label for="paymentCash">Espèces</label>
+                            <div class="payment-description">Vous vous engagez à payer aux permanences chaque mois</div>
+                        </div>
+
+                        <div class="payment-option">
+                            <input type="radio" id="paymentCheck" name="paymentMethod" value="Chèque">
+                            <label for="paymentCheck">Chèque</label>
+                            <div class="payment-description">Possibilité de donner plusieurs chèques</div>
+                        </div>
+
+                        <div class="payment-option">
+                            <input type="radio" id="paymentTransfer" name="paymentMethod" value="Virement bancaire">
+                            <label for="paymentTransfer">Virement bancaire</label>
+                            <div class="payment-description">Virement mensuel sur le compte de l'association</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIGNATURE -->
+                <div class="form-section">
+                    <h2 class="section-title">Signature des responsables légaux</h2>
+
+                    <div class="signature-section">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="signaturePlace" class="required-field">À (lieu)</label>
+                                <input type="text" id="signaturePlace" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signatureDate" class="required-field">Le (date)</label>
+                                <input type="date" id="signatureDate" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signatureName" class="required-field">Signature (Nom et Prénom)</label>
+                            <input type="text" id="signatureName" required placeholder="Votre nom complet">
+                        </div>
+
+                        <div class="warning-box">
+                            ⚠️ <strong>Important :</strong> En cas de séparation ou divorce, les deux parents doivent obligatoirement signer la fiche d'inscription aux activités de l'association.
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" id="submitBtn">
+                    Enregistrer l'inscription
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        // Vérifier l'authentification
+        const token = localStorage.getItem('token');
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+
+        // Calculer l'âge automatiquement
+        document.getElementById('dateOfBirth').addEventListener('change', (e) => {
+            const birthDate = new Date(e.target.value);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            document.getElementById('age').value = age + ' ans';
+        });
+
+        // Tarifs par enfant
+        const pricing = {
+            'Adhérent': 18,
+            'Non Adhérent': 25
+        };
+
+        // Calculer le tarif
+        function calculateFee() {
+            const memberType = document.getElementById('memberType').value;
+
+            if (memberType) {
+                const fee = pricing[memberType];
+                document.getElementById('monthlyFeeDisplay').value = `${fee} €/mois`;
+                return fee;
+            }
+
+            document.getElementById('monthlyFeeDisplay').value = '';
+            return null;
+        }
+
+        document.getElementById('memberType').addEventListener('change', calculateFee);
+
+        // Initialiser la date de signature à aujourd'hui
+        document.getElementById('signatureDate').valueAsDate = new Date();
+
+        // Soumettre le formulaire
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            const submitBtn = document.getElementById('submitBtn');
+
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+
+            const monthlyFee = calculateFee();
+            if (!monthlyFee) {
+                errorMessage.textContent = 'Veuillez sélectionner le type d\'adhésion';
+                errorMessage.style.display = 'block';
+                window.scrollTo(0, 0);
+                return;
+            }
+
+            // Vérifier la photo (optionnelle)
+            const photoInput = document.getElementById('childPhoto');
+            let photoBase64 = null;
+
+            if (photoInput.files && photoInput.files.length > 0) {
+                const photoFile = photoInput.files[0];
+
+                // Vérifier la taille du fichier (max 5MB)
+                if (photoFile.size > 5 * 1024 * 1024) {
+                    errorMessage.textContent = 'La photo ne doit pas dépasser 5MB';
+                    errorMessage.style.display = 'block';
+                    window.scrollTo(0, 0);
+                    return;
+                }
+
+                // Convertir la photo en base64
+                const reader = new FileReader();
+                await new Promise((resolve, reject) => {
+                    reader.onload = (e) => {
+                        photoBase64 = e.target.result;
+                        resolve();
+                    };
+                    reader.onerror = reject;
+                    reader.readAsDataURL(photoFile);
+                });
+            }
+
+            // Récupérer toutes les valeurs du formulaire
+            const formData = {
+                // Enfant
+                child: {
+                    lastName: document.getElementById('childLastName').value,
+                    firstName: document.getElementById('childFirstName').value,
+                    dateOfBirth: document.getElementById('dateOfBirth').value,
+                    age: document.getElementById('age').value,
+                    gender: document.getElementById('gender').value,
+                    address: document.getElementById('childAddress').value,
+                    postalCode: document.getElementById('childPostalCode').value,
+                    city: document.getElementById('childCity').value,
+                    doctorName: document.getElementById('doctorName').value,
+                    observations: document.getElementById('observations').value,
+                    photo: photoBase64
+                },
+                // Responsable légal 1
+                parent1: {
+                    parentType: document.querySelector('input[name="parent1Type"]:checked')?.value,
+                    familyStatus: document.getElementById('parent1FamilyStatus').value,
+                    lastName: document.getElementById('parent1LastName').value,
+                    firstName: document.getElementById('parent1FirstName').value,
+                    address: document.getElementById('parent1Address').value,
+                    postalCode: document.getElementById('parent1PostalCode').value,
+                    city: document.getElementById('parent1City').value,
+                    mobile: document.getElementById('parent1Mobile').value,
+                    workPhone: document.getElementById('parent1WorkPhone').value,
+                    email: document.getElementById('parent1Email').value,
+                    parentalAuthority: document.querySelector('input[name="parent1Authority"]:checked')?.value
+                },
+                // Responsable légal 2
+                parent2: {
+                    parentType: document.querySelector('input[name="parent2Type"]:checked')?.value || '',
+                    familyStatus: document.getElementById('parent2FamilyStatus').value,
+                    lastName: document.getElementById('parent2LastName').value,
+                    firstName: document.getElementById('parent2FirstName').value,
+                    address: document.getElementById('parent2Address').value,
+                    postalCode: document.getElementById('parent2PostalCode').value,
+                    city: document.getElementById('parent2City').value,
+                    mobile: document.getElementById('parent2Mobile').value,
+                    workPhone: document.getElementById('parent2WorkPhone').value,
+                    email: document.getElementById('parent2Email').value,
+                    parentalAuthority: document.querySelector('input[name="parent2Authority"]:checked')?.value || ''
+                },
+                // Autorisations
+                authorizations: {
+                    canLeaveAlone: document.querySelector('input[name="canLeaveAlone"]:checked')?.value,
+                    photoRights: document.querySelector('input[name="photoRights"]:checked')?.value,
+                    insurance: document.querySelector('input[name="insurance"]:checked')?.value
+                },
+                // Contacts d'urgence
+                emergencyContacts: [
+                    {
+                        name: document.getElementById('emergency1Name').value,
+                        phone: document.getElementById('emergency1Phone').value
+                    },
+                    {
+                        name: document.getElementById('emergency2Name').value,
+                        phone: document.getElementById('emergency2Phone').value
+                    }
+                ],
+                // Attestation
+                attestation: {
+                    lastName: document.getElementById('attestationLastName').value,
+                    firstName: document.getElementById('attestationFirstName').value
+                },
+                // Tarification
+                pricing: {
+                    memberType: document.getElementById('memberType').value,
+                    monthlyFee: monthlyFee
+                },
+                // Paiement
+                payment: {
+                    method: document.querySelector('input[name="paymentMethod"]:checked')?.value
+                },
+                // Signature
+                signature: {
+                    place: document.getElementById('signaturePlace').value,
+                    date: document.getElementById('signatureDate').value,
+                    name: document.getElementById('signatureName').value
+                }
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Enregistrement en cours...';
+
+            try {
+                const response = await fetch(`${API_URL}/students/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    successMessage.textContent = 'Inscription enregistrée avec succès ! Redirection...';
+                    successMessage.style.display = 'block';
+                    window.scrollTo(0, 0);
+
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+                } else {
+                    errorMessage.textContent = data.message || 'Une erreur est survenue';
+                    errorMessage.style.display = 'block';
+                    window.scrollTo(0, 0);
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Enregistrer l\'inscription';
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                errorMessage.textContent = 'Erreur de connexion au serveur';
+                errorMessage.style.display = 'block';
+                window.scrollTo(0, 0);
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Enregistrer l\'inscription';
+            }
+        });
+    </script>
+</body>
+</html>

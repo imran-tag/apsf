@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Espace Parent - APSF Culture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1.5rem 3rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0a2540;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .user-info {
+            color: #64748b;
+        }
+
+        .btn-logout {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: #b91c1c;
+            transform: translateY(-1px);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem;
+        }
+
+        .welcome-section {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+        }
+
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #0a2540;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .children-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .child-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .child-card:hover {
+            border-color: #0066cc;
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .child-card h3 {
+            color: #0a2540;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .child-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            color: #64748b;
+        }
+
+        .child-info p {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .child-info strong {
+            color: #0a2540;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-approved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .add-child-card {
+            background: white;
+            border: 2px dashed #0066cc;
+            border-radius: 12px;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .add-child-card:hover {
+            background: #f0f7ff;
+            border-color: #0052a3;
+            transform: translateY(-2px);
+        }
+
+        .add-child-card .icon {
+            font-size: 3rem;
+            color: #0066cc;
+            margin-bottom: 1rem;
+        }
+
+        .add-child-card h3 {
+            color: #0a2540;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .add-child-card p {
+            color: #64748b;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #64748b;
+        }
+
+        .empty-state .icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            color: #0a2540;
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .btn-primary:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 2rem 1.5rem;
+            }
+
+            .welcome-section {
+                padding: 2rem;
+            }
+
+            .welcome-section h1 {
+                font-size: 1.8rem;
+            }
+
+            .children-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">APSF Culture</div>
+            <div class="user-menu">
+                <span class="user-info" id="userInfo">Chargement...</span>
+                <button class="btn-logout" onclick="logout()">Déconnexion</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h1 id="welcomeMessage">Bienvenue</h1>
+            <p>Gérez les inscriptions de vos enfants</p>
+            <div id="pricingSummary" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2); display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                    <div>
+                        <p style="font-size: 0.9rem; opacity: 0.9; margin-bottom: 0.3rem;">Tarif mensuel total</p>
+                        <h2 id="totalMonthly" style="font-size: 2.5rem; font-weight: 700;">0 €</h2>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="font-size: 0.9rem; opacity: 0.9; margin-bottom: 0.3rem;">Nombre d'enfants inscrits</p>
+                        <h3 id="childrenCount" style="font-size: 1.8rem; font-weight: 600;">0</h3>
+                    </div>
+                </div>
+                <p id="pricingNote" style="font-size: 0.85rem; opacity: 0.8; margin-top: 1rem;"></p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Mes Enfants</h2>
+
+        <div class="children-grid" id="childrenGrid">
+            <!-- Les enfants seront chargés ici -->
+        </div>
+
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="icon">📚</div>
+            <h3>Aucun enfant inscrit</h3>
+            <p>Commencez par inscrire votre premier enfant</p>
+            <a href="register-child.html" class="btn-primary">Inscrire un enfant</a>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        // Vérifier l'authentification
+        const token = localStorage.getItem('token');
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+
+        // Fonction de déconnexion
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('parent');
+            window.location.href = 'login.html';
+        }
+
+        // Charger les informations du parent
+        async function loadParentInfo() {
+            try {
+                const response = await fetch(`${API_URL}/auth/me`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    const parent = data.parent;
+
+                    document.getElementById('welcomeMessage').textContent =
+                        `Bienvenue ${parent.firstName} ${parent.lastName}`;
+                    document.getElementById('userInfo').textContent =
+                        `${parent.firstName} ${parent.lastName}`;
+                } else {
+                    logout();
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        // Charger les enfants
+        async function loadChildren() {
+            try {
+                const response = await fetch(`${API_URL}/students/my-children`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    const children = data.students;
+                    displayChildren(children);
+                } else {
+                    console.error('Erreur lors du chargement des enfants');
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        // Tarifs dégressifs
+        const progressivePricing = {
+            'Adhérent': {
+                1: 18,
+                2: 36,
+                3: 49,
+                4: 59
+            },
+            'Non Adhérent': {
+                1: 25,
+                2: 50,
+                3: 70,
+                4: 85
+            }
+        };
+
+        // Calculer le tarif total avec tarifs dégressifs
+        function calculateTotalPrice(children) {
+            if (children.length === 0) return { total: 0, memberType: null };
+
+            // Compter les enfants par type d'adhésion
+            const memberTypes = {};
+            children.forEach(student => {
+                const pricing = student.pricing || {};
+                const type = pricing.memberType;
+                if (type) {
+                    memberTypes[type] = (memberTypes[type] || 0) + 1;
+                }
+            });
+
+            // Si tous les enfants ont le même type d'adhésion, appliquer le tarif dégressif
+            const types = Object.keys(memberTypes);
+            if (types.length === 1) {
+                const memberType = types[0];
+                const count = memberTypes[memberType];
+                const numberOfChildren = Math.min(count, 4);
+                const total = progressivePricing[memberType][numberOfChildren];
+                return { total, memberType, count, isProgressive: true };
+            }
+
+            // Si types mixtes, calculer individuellement (ne devrait pas arriver normalement)
+            let total = 0;
+            children.forEach(student => {
+                const pricing = student.pricing || {};
+                total += pricing.monthlyFee || 0;
+            });
+            return { total, memberType: 'Mixte', count: children.length, isProgressive: false };
+        }
+
+        // Afficher le résumé des tarifs
+        function displayPricingSummary(children) {
+            const pricingSummary = document.getElementById('pricingSummary');
+            const totalMonthly = document.getElementById('totalMonthly');
+            const childrenCount = document.getElementById('childrenCount');
+            const pricingNote = document.getElementById('pricingNote');
+
+            if (children.length === 0) {
+                pricingSummary.style.display = 'none';
+                return;
+            }
+
+            const { total, memberType, count, isProgressive } = calculateTotalPrice(children);
+
+            pricingSummary.style.display = 'block';
+            totalMonthly.textContent = `${total} €`;
+            childrenCount.textContent = count;
+
+            if (isProgressive && count > 1) {
+                pricingNote.textContent = `✅ Tarif dégressif appliqué pour ${count} enfants (${memberType})`;
+            } else if (count === 1) {
+                pricingNote.textContent = `Type d'adhésion : ${memberType}`;
+            } else {
+                pricingNote.textContent = `Tarif total pour ${count} enfants`;
+            }
+        }
+
+        // Afficher les enfants
+        function displayChildren(children) {
+            const grid = document.getElementById('childrenGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            if (children.length === 0) {
+                grid.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            // Afficher le résumé des tarifs
+            displayPricingSummary(children);
+
+            grid.innerHTML = children.map(student => {
+                // Gérer la nouvelle structure avec child
+                const child = student.child || student;
+                const pricing = student.pricing || {};
+
+                const birthDate = new Date(child.dateOfBirth);
+                const age = new Date().getFullYear() - birthDate.getFullYear();
+
+                let statusClass = 'status-pending';
+                let statusText = 'En attente';
+
+                if (student.status === 'Validé') {
+                    statusClass = 'status-approved';
+                    statusText = 'Validé';
+                } else if (student.status === 'Refusé') {
+                    statusClass = 'status-rejected';
+                    statusText = 'Refusé';
+                }
+
+                return `
+                    <div class="child-card">
+                        <h3>${child.firstName} ${child.lastName}</h3>
+                        <div class="child-info">
+                            <p><strong>Âge:</strong> <span>${child.age || age + ' ans'}</span></p>
+                            <p><strong>Sexe:</strong> <span>${child.gender}</span></p>
+                            <p><strong>Classe:</strong> <span>${student.class || 'Non assigné'}</span></p>
+                            <p><strong>Type:</strong> <span>${pricing.memberType || '-'}</span></p>
+                        </div>
+                        <span class="status-badge ${statusClass}">${statusText}</span>
+                    </div>
+                `;
+            }).join('') + `
+                <div class="add-child-card" onclick="window.location.href='register-child.html'">
+                    <div class="icon">➕</div>
+                    <h3>Ajouter un enfant</h3>
+                    <p>Inscrire un nouvel enfant</p>
+                </div>
+            `;
+        }
+
+        // Charger les données au chargement de la page
+        loadParentInfo();
+        loadChildren();
+    </script>
+</body>
+</html>

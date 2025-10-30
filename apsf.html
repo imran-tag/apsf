@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APSF Culture - Apprentissage de la langue arabe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            overflow-x: hidden;
+            background: #fff;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-theme {
+            background: #0f1419;
+            color: #e4e6eb;
+        }
+
+        body.dark-theme header {
+            background: rgba(15, 20, 25, 0.95);
+            border-bottom-color: #38444d;
+        }
+
+        body.dark-theme .logo,
+        body.dark-theme .contact-info a {
+            color: #e4e6eb;
+        }
+
+        body.dark-theme .section-title {
+            color: #e4e6eb;
+        }
+
+        body.dark-theme .welcome-content {
+            background: #1c2732;
+            border-left-color: #0066cc;
+        }
+
+        body.dark-theme .welcome-content p {
+            color: #b0b8c1;
+        }
+
+        body.dark-theme .features {
+            background: #0f1419;
+        }
+
+        body.dark-theme .feature-card {
+            background: #1c2732;
+            border-color: #38444d;
+        }
+
+        body.dark-theme .feature-card h3 {
+            color: #e4e6eb;
+        }
+
+        body.dark-theme .feature-card p {
+            color: #b0b8c1;
+        }
+
+        body.dark-theme .approach-item {
+            background: #1c2732;
+            border-color: #38444d;
+        }
+
+        body.dark-theme .approach-item h3 {
+            color: #e4e6eb;
+        }
+
+        body.dark-theme .approach-item p {
+            color: #b0b8c1;
+        }
+
+        body.dark-theme .contact-item {
+            background: #1c2732;
+            border-color: #38444d;
+        }
+
+        body.dark-theme .contact-item h3 {
+            color: #e4e6eb;
+        }
+
+        body.dark-theme .contact-item p,
+        body.dark-theme .contact-item a {
+            color: #b0b8c1;
+        }
+
+        body.dark-theme .welcome-image {
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #e5e7eb;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .login-button {
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .login-button:hover {
+            background: #0052a3;
+            transform: translateY(-1px);
+        }
+
+        body.dark-theme .login-button {
+            background: #0066cc;
+        }
+
+        body.dark-theme .login-button:hover {
+            background: #0052a3;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #0a2540;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo-image {
+            height: 45px;
+            width: auto;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #0a2540;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: #e5e7eb;
+        }
+
+        body.dark-theme .theme-toggle {
+            background: #1c2732;
+            border-color: #38444d;
+            color: #e4e6eb;
+        }
+
+        body.dark-theme .theme-toggle:hover {
+            background: #253341;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            max-width: 1400px;
+            margin: 8rem auto;
+            padding: 0 3rem;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .registration-fee {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: white;
+            padding: 1.5rem 3rem;
+            border-radius: 12px;
+            display: inline-block;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 4rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-bottom: 5rem;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 102, 204, 0.15);
+            border-color: #0066cc;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            color: #0a2540;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .pricing-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .pricing-item:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-item span:first-child {
+            color: #64748b;
+            font-size: 1.05rem;
+        }
+
+        .pricing-item span:last-child {
+            color: #0a2540;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .pricing-button {
+            width: 100%;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-button:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+        }
+
+        .enrollment-steps {
+            background: #f8fafc;
+            padding: 4rem;
+            border-radius: 12px;
+            margin-top: 4rem;
+        }
+
+        .enrollment-steps h3 {
+            font-size: 1.8rem;
+            color: #0a2540;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .step {
+            margin-bottom: 2.5rem;
+        }
+
+        .step h4 {
+            font-size: 1.3rem;
+            color: #0a2540;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .step p, .step ul {
+            color: #64748b;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .step ul {
+            margin-left: 2rem;
+            margin-top: 1rem;
+        }
+
+        .step ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .note {
+            background: linear-gradient(135deg, #fff3cd 0%, #fff8e1 100%);
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .note p {
+            color: #856404;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        body.dark-theme .pricing-card {
+            background: #1c2732;
+            border-color: #38444d;
+        }
+
+        body.dark-theme .pricing-card h3 {
+            color: #e4e6eb;
+        }
+
+        body.dark-theme .pricing-item span:first-child {
+            color: #b0b8c1;
+        }
+
+        body.dark-theme .pricing-item span:last-child {
+            color: #e4e6eb;
+        }
+
+        body.dark-theme .pricing-item {
+            border-bottom-color: #38444d;
+        }
+
+        body.dark-theme .enrollment-steps {
+            background: #1c2732;
+        }
+
+        body.dark-theme .enrollment-steps h3,
+        body.dark-theme .step h4 {
+            color: #e4e6eb;
+        }
+
+        body.dark-theme .step p,
+        body.dark-theme .step ul {
+            color: #b0b8c1;
+        }
+
+        body.dark-theme .note {
+            background: linear-gradient(135deg, #3a3416 0%, #4a4520 100%);
+            border-left-color: #ffc107;
+        }
+
+        body.dark-theme .note p {
+            color: #ffd54f;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-info a {
+            color: #0a2540;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .contact-info a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #0066cc;
+            transition: width 0.3s ease;
+        }
+
+        .contact-info a:hover::after {
+            width: 100%;
+        }
+
+        .contact-info a:hover {
+            color: #0066cc;
+        }
+
+        body.dark-theme .contact-info a {
+            color: #e4e6eb;
+        }
+
+        body.dark-theme .contact-info a:hover {
+            color: #0066cc;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(10, 37, 64, 0.85), rgba(10, 37, 64, 0.85)), url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1920&q=80') center/cover;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 3rem;
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            letter-spacing: -1px;
+            max-width: 900px;
+        }
+
+        .hero h2 {
+            font-size: 1.4rem;
+            font-weight: 400;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.1rem 2.8rem;
+            background: #0066cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cta-button:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.3);
+        }
+
+        /* Welcome Section */
+        .welcome {
+            max-width: 1400px;
+            margin: 8rem auto;
+            padding: 0 3rem;
+        }
+
+        .welcome-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 4rem;
+        }
+
+        .welcome-image {
+            width: 100%;
+            height: 500px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0066cc 0%, #0099ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            box-shadow: 0 20px 60px rgba(0, 102, 204, 0.2);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 4rem;
+            color: #0a2540;
+            letter-spacing: -1px;
+        }
+
+        .welcome-content {
+            background: #f8fafc;
+            padding: 4rem;
+            border-radius: 12px;
+            position: relative;
+            border-left: 4px solid #0066cc;
+        }
+
+        .welcome-content p {
+            font-size: 1.125rem;
+            line-height: 1.9;
+            color: #334155;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Features Grid */
+        .features {
+            background: #f8fafc;
+            padding: 8rem 3rem;
+        }
+
+        .features-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 0;
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-image {
+            width: 100%;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .feature-card:nth-child(1) .feature-image {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+        }
+
+        .feature-card:nth-child(2) .feature-image {
+            background: linear-gradient(135deg, #1a3a5c 0%, #0a2540 100%);
+        }
+
+        .feature-card:nth-child(3) .feature-image {
+            background: linear-gradient(135deg, #0099ff 0%, #0066cc 100%);
+        }
+
+        .feature-content {
+            padding: 2.5rem;
+        }
+
+        .feature-card h3 {
+            color: #0a2540;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.5px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Approach Section */
+        .approach {
+            max-width: 1400px;
+            margin: 8rem auto;
+            padding: 0 3rem;
+        }
+
+        .approach-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .approach-item {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .approach-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #0066cc;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .approach-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .approach-item:hover {
+            border-color: #0066cc;
+            box-shadow: 0 12px 40px rgba(0, 102, 204, 0.15);
+        }
+
+        .approach-item h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: #0a2540;
+            letter-spacing: -0.5px;
+        }
+
+        .approach-item p {
+            color: #64748b;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: #0a2540;
+            padding: 8rem 3rem;
+            color: white;
+        }
+
+        .testimonials-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonials .section-title {
+            color: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .testimonial-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .testimonial-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+        }
+
+        .testimonial-role {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 0.3rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            max-width: 1400px;
+            margin: 8rem auto;
+            padding: 0 3rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 3rem;
+            background: #f8fafc;
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #e5e7eb;
+        }
+
+        .contact-item:hover {
+            background: white;
+            box-shadow: 0 12px 40px rgba(0, 102, 204, 0.1);
+            transform: translateY(-5px);
+            border-color: #0066cc;
+        }
+
+        .contact-item h3 {
+            color: #0a2540;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .contact-item p {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .contact-item a {
+            color: #64748b;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-item a:hover {
+            color: #0066cc;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a2540;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            padding: 3rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.2rem 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-right {
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+            }
+
+            .login-button {
+                width: 100%;
+                text-align: center;
+            }
+
+            .theme-toggle {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .enrollment-steps {
+                padding: 2rem;
+            }
+
+            .hero-content {
+                padding: 3rem 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero h2 {
+                font-size: 1.1rem;
+            }
+
+            .hero::before {
+                width: 100%;
+                clip-path: polygon(0 0, 100% 0, 100% 40%, 0 60%);
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .welcome, .approach, .contact {
+                padding: 0 1.5rem;
+                margin: 4rem auto;
+            }
+
+            .features, .testimonials {
+                padding: 4rem 1.5rem;
+            }
+
+            .welcome-content {
+                padding: 2.5rem;
+            }
+
+            .features-grid,
+            .approach-grid,
+            .testimonials-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="logo.png" alt="APSF Culture Logo" class="logo-image">
+                <span>APSF Culture</span>
+            </div>
+            <div class="nav-right">
+                <div class="contact-info">
+                    <a href="#tarifs">Tarifs</a>
+                    <a href="#about">À propos</a>
+                </div>
+                <a href="login.html" class="login-button">Se connecter</a>
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <span id="theme-icon">🌙</span>
+                    <span id="theme-text">Sombre</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <script>
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            document.body.classList.add('dark-theme');
+            document.getElementById('theme-icon').textContent = '☀️';
+            document.getElementById('theme-text').textContent = 'Clair';
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            
+            const isDark = document.body.classList.contains('dark-theme');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            
+            if (isDark) {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Clair';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Sombre';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+    </script>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>APSF Culture, où l'éducation rencontre l'ouverture d'esprit</h1>
+            <h2>Un apprentissage vivant de la langue arabe, accessible et adapté à chacun</h2>
+            <a href="signup.html" class="cta-button">Nous Rejoindre</a>
+        </div>
+    </section>
+
+    <section class="welcome" id="about">
+        <h2 class="section-title">Bienvenue à APSF Culture</h2>
+        <div class="welcome-grid">
+            <div class="welcome-image">📚 Votre Image Ici</div>
+            <div class="welcome-content">
+                <p><strong>APSF Culture est une association implantée à Folschviller (Moselle)</strong>, qui a pour mission de transmettre <strong>la langue arabe</strong> et de faire découvrir la richesse de la culture musulmane à travers des <strong>enseignements vivants</strong>, des récits inspirants et des activités éducatives adaptées à tous.</p>
+                <p>Notre démarche est ouverte à un public <strong>de 7 à 77 ans</strong>, dans un esprit de respect, de bienveillance et de partage des savoirs.</p>
+                <p><strong>Nous croyons que l'apprentissage de la langue arabe ne se limite pas à une compétence linguistique, mais ouvre la voie à la compréhension d'une histoire, de valeurs, et d'une spiritualité profondément enracinées.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="features-container">
+            <h2 class="section-title">Nos Piliers</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-image">📖 Image Pédagogie</div>
+                    <div class="feature-content">
+                        <h3>NOTRE PÉDAGOGIE</h3>
+                        <p>Nos cours sont conçus pour être progressifs, interactifs et adaptés au rythme de chacun. Nous utilisons des supports variés : lectures, jeux éducatifs, mises en situation, récits historiques et religieux. L'objectif est d'allier compréhension, expression orale, lecture et écriture, tout en nourrissant une vraie motivation.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-image">🎯 Image Vision</div>
+                    <div class="feature-content">
+                        <h3>NOTRE VISION</h3>
+                        <p>Nos cours sont structurés de manière progressive, permettant à chaque apprenant de commencer là où il en est, et d'évoluer à son rythme dans un esprit de respect des valeurs de la tradition musulmane, de bienveillance et de partage des savoirs.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-image">🤝 Image Éthique</div>
+                    <div class="feature-content">
+                        <h3>NOTRE ÉTHIQUE</h3>
+                        <p>Forte de ses valeurs musulmanes, notre association s'ancre dans des principes universels qui résonnent avec ceux de la société française, tels que : La recherche de l'excellence, le courage et la résilience, la persévérance, l'intégrité et le respect d'autrui, l'humilité, l'entraide et la fraternité.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="tarifs">
+        <h2 class="section-title">Nos Tarifs</h2>
+        <div class="pricing-header">
+            <div class="registration-fee">Frais d'inscription: 25 Euros</div>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Tarifs Adhérents</h3>
+                <div class="pricing-item">
+                    <span>1 enfant</span>
+                    <span>18 €/Mois</span>
+                </div>
+                <div class="pricing-item">
+                    <span>2 Enfants</span>
+                    <span>36 €/Mois</span>
+                </div>
+                <div class="pricing-item">
+                    <span>3 Enfants</span>
+                    <span>49 €/Mois</span>
+                </div>
+                <div class="pricing-item">
+                    <span>4 Enfants ou plus</span>
+                    <span>59 €/Mois</span>
+                </div>
+                <button class="pricing-button" onclick="window.location.href='signup.html'">S'inscrire</button>
+            </div>
+
+            <div class="pricing-card">
+                <h3>Tarifs Non Adhérents</h3>
+                <div class="pricing-item">
+                    <span>1 enfant</span>
+                    <span>25 €/Mois</span>
+                </div>
+                <div class="pricing-item">
+                    <span>2 Enfants</span>
+                    <span>50 €/Mois</span>
+                </div>
+                <div class="pricing-item">
+                    <span>3 Enfants</span>
+                    <span>70 €/Mois</span>
+                </div>
+                <div class="pricing-item">
+                    <span>4 Enfants ou plus</span>
+                    <span>85 €/Mois</span>
+                </div>
+                <button class="pricing-button" onclick="window.location.href='signup.html'">S'inscrire</button>
+            </div>
+        </div>
+
+        <div class="enrollment-steps">
+            <h3>Pour inscrire votre enfant, suivez ces étapes simples :</h3>
+            
+            <div class="step">
+                <h4>1. Inscription en ligne</h4>
+                <p>Commencez par remplir soigneusement notre formulaire numérique disponible ci-dessous. Cette démarche rapide et sécurisée nous permet de préparer au mieux votre dossier.</p>
+            </div>
+
+            <div class="step">
+                <h4>2. Paiement des frais</h4>
+                <p>Après validation de votre formulaire, rendez-vous à la direction muni des éléments suivants :</p>
+                <ul>
+                    <li><strong>Les frais d'inscription</strong></li>
+                    <li><strong>Le règlement de la première mensualité</strong></li>
+                </ul>
+                <p style="margin-top: 1rem;"><em>Rendez-vous dans votre association pour finaliser l'admission et répondre à toutes vos questions.</em></p>
+            </div>
+
+            <div class="note">
+                <p>À noter : Votre inscription ne sera validée qu'après complément de ces deux étapes.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="approach">
+        <h2 class="section-title">Notre Approche</h2>
+        <div class="approach-grid">
+            <div class="approach-item">
+                <h3>1. L'apprentissage Actif</h3>
+                <p>Grâce à la pédagogie active, nos enseignants accompagnent votre enfant afin qu'il devienne pleinement acteur de son apprentissage, en développant ses connaissances au travers de mises en situation concrètes et de défis stimulants.</p>
+            </div>
+            <div class="approach-item">
+                <h3>2. L'accompagnement Personnalisé</h3>
+                <p>Engagés pour la réussite de chaque élève, nous proposons un accompagnement adapté à ses besoins et à son rythme, tout au long de sa scolarité.</p>
+            </div>
+            <div class="approach-item">
+                <h3>3. L'éducation Multiculturelle</h3>
+                <p>Au sein de notre association, nous préparons votre enfant à s'épanouir dans un monde complexe, en cultivant à la fois ses valeurs religieuses et son ouverture aux autres.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="testimonials-container">
+            <h2 class="section-title">Ce Qu'ils Disent De Nous</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Association très sérieuse et cours de grande qualité. L'encadrement des bénévoles et des professeurs est l'un des meilleurs que j'ai pu voir. Je recommande vivement l'APSF Culture pour vos enfants.</p>
+                    <p class="testimonial-author">Azidine.K</p>
+                    <p class="testimonial-role">Parent d'enfant</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Adhérente fidèle depuis des années, cette merveilleuse association a vu grandir nos enfants du plus petit au plus grand. Merci pour tout ce que vous faites pour notre communauté. Un bravo tout particulier à nos professeurs et à nos bénévoles, et une mention spéciale aux responsables qui donnent sans compter et sans qui tout cela ne serait pas possible.</p>
+                    <p class="testimonial-author">Melissa.S</p>
+                    <p class="testimonial-role">Parent d'élève</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Association très sérieuse et cours de grande qualité. L'encadrement des bénévoles et des professeurs est l'un des meilleurs que j'ai pu voir. Je recommande vivement l'APSF Culture pour vos enfants.</p>
+                    <p class="testimonial-author">Sonia.D</p>
+                    <p class="testimonial-role">Parent d'élève</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contactez-Nous</h2>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <h3>Adresse</h3>
+                <p>13 bis Rue de la forêt<br>57730 Folschviller</p>
+            </div>
+            <div class="contact-item">
+                <h3>Téléphone</h3>
+                <p><a href="tel:0670659235">06 70 65 92 35</a></p>
+            </div>
+            <div class="contact-item">
+                <h3>Adresse E-mail</h3>
+                <p><a href="mailto:apsf-culture@hotmail.com">apsf-culture@hotmail.com</a></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© Copyright - APSF Culture - 2025</p>
+    </footer>
+</body>
+</html>

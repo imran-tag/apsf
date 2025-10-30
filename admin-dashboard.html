@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - APSF Culture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #0a2540;
+            color: white;
+            padding: 1.5rem 3rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .admin-badge {
+            background: #dc2626;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .btn-logout {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: #b91c1c;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 3rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid #0066cc;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card.pending {
+            border-left-color: #fbbf24;
+        }
+
+        .stat-card.approved {
+            border-left-color: #10b981;
+        }
+
+        .stat-card.rejected {
+            border-left-color: #ef4444;
+        }
+
+        .stat-card h3 {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .value {
+            color: #0a2540;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .filters-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .filters-title {
+            font-size: 1.2rem;
+            color: #0a2540;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: #64748b;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            color: #0066cc;
+            border-bottom-color: #0066cc;
+        }
+
+        .tab:hover {
+            color: #0066cc;
+        }
+
+        .students-table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f8fafc;
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            color: #0a2540;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+            font-size: 0.9rem;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .status-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-approved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-approve {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-approve:hover {
+            background: #059669;
+        }
+
+        .btn-reject {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-reject:hover {
+            background: #dc2626;
+        }
+
+        .btn-view {
+            background: #0066cc;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #0052a3;
+        }
+
+        .btn-export {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .btn-excel {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-excel:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-pdf {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-pdf:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1fb855;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        .class-selector {
+            padding: 0.5rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #64748b;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            color: #0a2540;
+            margin-bottom: 1rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            color: #0a2540;
+            font-weight: 700;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #64748b;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .info-section {
+            margin-bottom: 2rem;
+        }
+
+        .info-section h4 {
+            color: #0a2540;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #0066cc;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .info-item {
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .info-item label {
+            color: #64748b;
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-item value {
+            color: #0a2540;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .students-table {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 800px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                APSF Culture
+                <span class="admin-badge">ADMIN</span>
+            </div>
+            <div class="user-menu">
+                <span id="adminInfo"></span>
+                <button class="btn-logout" onclick="logout()">Déconnexion</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 style="font-size: 2.5rem; color: #0a2540; margin-bottom: 2rem;">Tableau de bord administrateur</h1>
+
+        <!-- Statistiques -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total des inscriptions</h3>
+                <div class="value" id="totalStudents">0</div>
+            </div>
+            <div class="stat-card pending">
+                <h3>En attente</h3>
+                <div class="value" id="pendingStudents">0</div>
+            </div>
+            <div class="stat-card approved">
+                <h3>Validées</h3>
+                <div class="value" id="approvedStudents">0</div>
+            </div>
+            <div class="stat-card rejected">
+                <h3>Refusées</h3>
+                <div class="value" id="rejectedStudents">0</div>
+            </div>
+        </div>
+
+        <!-- Filtres -->
+        <div class="filters-section">
+            <div class="filters-title">🔍 Filtres</div>
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label>Statut</label>
+                    <select id="filterStatus" onchange="applyFilters()">
+                        <option value="">Tous</option>
+                        <option value="En attente">En attente</option>
+                        <option value="Validé">Validé</option>
+                        <option value="Refusé">Refusé</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Classe</label>
+                    <select id="filterClass" onchange="applyFilters()">
+                        <option value="">Toutes</option>
+                        <option value="Classe 1">Classe 1</option>
+                        <option value="Classe 2">Classe 2</option>
+                        <option value="Classe 3">Classe 3</option>
+                        <option value="Classe 4">Classe 4</option>
+                        <option value="Classe 5">Classe 5</option>
+                        <option value="Classe 6">Classe 6</option>
+                        <option value="Non assigné">Non assigné</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Ordre</label>
+                    <select id="filterOrder" onchange="applyFilters()">
+                        <option value="recent">Plus récent</option>
+                        <option value="alpha">Alphabétique (A-Z)</option>
+                        <option value="age-asc">Âge croissant</option>
+                        <option value="age-desc">Âge décroissant</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Droits à l'image</label>
+                    <select id="filterPhotoRights" onchange="applyFilters()">
+                        <option value="">Tous</option>
+                        <option value="Oui">Autorisé</option>
+                        <option value="Non">Non autorisé</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Sortie seule</label>
+                    <select id="filterLeaveAlone" onchange="applyFilters()">
+                        <option value="">Tous</option>
+                        <option value="Oui">Autorisé</option>
+                        <option value="Non">Non autorisé</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Assurance</label>
+                    <select id="filterInsurance" onchange="applyFilters()">
+                        <option value="">Tous</option>
+                        <option value="Oui">Oui</option>
+                        <option value="Non">Non</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Allergies</label>
+                    <select id="filterAllergies" onchange="applyFilters()">
+                        <option value="">Tous</option>
+                        <option value="oui">Avec allergies</option>
+                        <option value="non">Sans allergies</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Recherche</label>
+                    <input type="text" id="filterSearch" placeholder="Nom, prénom..." onkeyup="applyFilters()">
+                </div>
+            </div>
+        </div>
+
+        <!-- Export buttons -->
+        <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-bottom: 2rem;">
+            <button class="btn-export btn-whatsapp" onclick="exportToWhatsApp()">
+                📱 Exporter contacts WhatsApp
+            </button>
+            <button class="btn-export btn-excel" onclick="exportToExcel()">
+                📊 Exporter en Excel
+            </button>
+            <button class="btn-export btn-pdf" onclick="exportToPDF()">
+                📄 Exporter en PDF
+            </button>
+        </div>
+
+        <!-- Liste des étudiants -->
+        <div class="students-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Nom et Prénom</th>
+                        <th>Âge</th>
+                        <th>Classe</th>
+                        <th>Statut</th>
+                        <th>Allergies</th>
+                        <th>Assurance</th>
+                        <th>Droits image</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="studentsTableBody">
+                    <tr>
+                        <td colspan="9">
+                            <div class="empty-state">
+                                <h3>Chargement...</h3>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal détails étudiant -->
+    <div class="modal" id="studentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Détails de l'étudiant</h2>
+                <button class="btn-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- External libraries for export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let allStudents = [];
+        let filteredStudents = [];
+
+        // Vérifier l'authentification admin
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            window.location.href = 'admin-login.html';
+        }
+
+        const adminUser = JSON.parse(localStorage.getItem('adminUser') || '{}');
+        document.getElementById('adminInfo').textContent = `${adminUser.firstName || 'Admin'} ${adminUser.lastName || ''}`;
+
+        function logout() {
+            localStorage.removeItem('adminToken');
+            localStorage.removeItem('adminUser');
+            window.location.href = 'admin-login.html';
+        }
+
+        // Charger tous les étudiants
+        async function loadStudents() {
+            try {
+                const response = await fetch(`${API_URL}/admin/students`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    allStudents = data.students;
+                    filteredStudents = allStudents;
+                    updateStats();
+                    applyFilters();
+                } else {
+                    console.error('Erreur lors du chargement');
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        // Mettre à jour les statistiques
+        function updateStats() {
+            const total = allStudents.length;
+            const pending = allStudents.filter(s => s.status === 'En attente').length;
+            const approved = allStudents.filter(s => s.status === 'Validé').length;
+            const rejected = allStudents.filter(s => s.status === 'Refusé').length;
+
+            document.getElementById('totalStudents').textContent = total;
+            document.getElementById('pendingStudents').textContent = pending;
+            document.getElementById('approvedStudents').textContent = approved;
+            document.getElementById('rejectedStudents').textContent = rejected;
+        }
+
+        // Appliquer les filtres
+        function applyFilters() {
+            let filtered = [...allStudents];
+
+            // Filtre statut
+            const status = document.getElementById('filterStatus').value;
+            if (status) {
+                filtered = filtered.filter(s => s.status === status);
+            }
+
+            // Filtre classe
+            const classFilter = document.getElementById('filterClass').value;
+            if (classFilter) {
+                filtered = filtered.filter(s => (s.class || 'Non assigné') === classFilter);
+            }
+
+            // Filtre droits à l'image
+            const photoRights = document.getElementById('filterPhotoRights').value;
+            if (photoRights) {
+                filtered = filtered.filter(s => s.authorizations?.photoRights === photoRights);
+            }
+
+            // Filtre sortie seule
+            const leaveAlone = document.getElementById('filterLeaveAlone').value;
+            if (leaveAlone) {
+                filtered = filtered.filter(s => s.authorizations?.canLeaveAlone === leaveAlone);
+            }
+
+            // Filtre assurance
+            const insurance = document.getElementById('filterInsurance').value;
+            if (insurance) {
+                filtered = filtered.filter(s => s.authorizations?.insurance === insurance);
+            }
+
+            // Filtre allergies
+            const allergies = document.getElementById('filterAllergies').value;
+            if (allergies === 'oui') {
+                filtered = filtered.filter(s => s.child?.observations && s.child.observations.toLowerCase().includes('allerg'));
+            } else if (allergies === 'non') {
+                filtered = filtered.filter(s => !s.child?.observations || !s.child.observations.toLowerCase().includes('allerg'));
+            }
+
+            // Recherche
+            const search = document.getElementById('filterSearch').value.toLowerCase();
+            if (search) {
+                filtered = filtered.filter(s => {
+                    const fullName = `${s.child?.firstName || ''} ${s.child?.lastName || ''}`.toLowerCase();
+                    return fullName.includes(search);
+                });
+            }
+
+            // Tri
+            const order = document.getElementById('filterOrder').value;
+            if (order === 'alpha') {
+                filtered.sort((a, b) => {
+                    const nameA = `${a.child?.lastName || ''} ${a.child?.firstName || ''}`.toLowerCase();
+                    const nameB = `${b.child?.lastName || ''} ${b.child?.firstName || ''}`.toLowerCase();
+                    return nameA.localeCompare(nameB);
+                });
+            } else if (order === 'age-asc' || order === 'age-desc') {
+                filtered.sort((a, b) => {
+                    const ageA = calculateAge(a.child?.dateOfBirth);
+                    const ageB = calculateAge(b.child?.dateOfBirth);
+                    return order === 'age-asc' ? ageA - ageB : ageB - ageA;
+                });
+            } else {
+                filtered.sort((a, b) => new Date(b.registrationDate) - new Date(a.registrationDate));
+            }
+
+            filteredStudents = filtered;
+            displayStudents();
+        }
+
+        // Calculer l'âge
+        function calculateAge(birthDate) {
+            if (!birthDate) return 0;
+            const today = new Date();
+            const birth = new Date(birthDate);
+            let age = today.getFullYear() - birth.getFullYear();
+            const monthDiff = today.getMonth() - birth.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+                age--;
+            }
+            return age;
+        }
+
+        // Afficher les étudiants
+        function displayStudents() {
+            const tbody = document.getElementById('studentsTableBody');
+
+            if (filteredStudents.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9">
+                            <div class="empty-state">
+                                <h3>Aucun étudiant trouvé</h3>
+                                <p>Essayez de modifier les filtres</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filteredStudents.map(student => {
+                const child = student.child || {};
+                const age = child.age || `${calculateAge(child.dateOfBirth)} ans`;
+                const hasAllergies = child.observations && child.observations.toLowerCase().includes('allerg');
+
+                let statusClass = 'status-pending';
+                if (student.status === 'Validé') statusClass = 'status-approved';
+                if (student.status === 'Refusé') statusClass = 'status-rejected';
+
+                // Photo display
+                const photoDisplay = child.photo
+                    ? `<img src="${child.photo}" alt="Photo de ${child.firstName}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;">`
+                    : `<div style="width: 50px; height: 50px; background: #e5e7eb; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #94a3b8;">👤</div>`;
+
+                return `
+                    <tr>
+                        <td>${photoDisplay}</td>
+                        <td><strong>${child.firstName} ${child.lastName}</strong></td>
+                        <td>${age}</td>
+                        <td>
+                            <select class="class-selector" onchange="updateClass('${student._id}', this.value)">
+                                <option value="Non assigné" ${!student.class || student.class === 'Non assigné' ? 'selected' : ''}>Non assigné</option>
+                                <option value="Classe 1" ${student.class === 'Classe 1' ? 'selected' : ''}>Classe 1</option>
+                                <option value="Classe 2" ${student.class === 'Classe 2' ? 'selected' : ''}>Classe 2</option>
+                                <option value="Classe 3" ${student.class === 'Classe 3' ? 'selected' : ''}>Classe 3</option>
+                                <option value="Classe 4" ${student.class === 'Classe 4' ? 'selected' : ''}>Classe 4</option>
+                                <option value="Classe 5" ${student.class === 'Classe 5' ? 'selected' : ''}>Classe 5</option>
+                                <option value="Classe 6" ${student.class === 'Classe 6' ? 'selected' : ''}>Classe 6</option>
+                            </select>
+                        </td>
+                        <td><span class="status-badge ${statusClass}">${student.status}</span></td>
+                        <td>${hasAllergies ? '⚠️ Oui' : '✅ Non'}</td>
+                        <td>${student.authorizations?.insurance === 'Oui' ? '✅ Oui' : '❌ Non'}</td>
+                        <td>${student.authorizations?.photoRights === 'Oui' ? '✅ Oui' : '❌ Non'}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-view" onclick="viewStudent('${student._id}')">Voir</button>
+                                ${student.status === 'En attente' ? `
+                                    <button class="btn btn-approve" onclick="updateStatus('${student._id}', 'Validé')">✓</button>
+                                    <button class="btn btn-reject" onclick="updateStatus('${student._id}', 'Refusé')">✗</button>
+                                ` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Mettre à jour le statut
+        async function updateStatus(studentId, status) {
+            if (!confirm(`Confirmer le changement de statut à "${status}" ?`)) return;
+
+            try {
+                const response = await fetch(`${API_URL}/admin/students/${studentId}/status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ status })
+                });
+
+                if (response.ok) {
+                    await loadStudents();
+                    alert('Statut mis à jour avec succès !');
+                } else {
+                    alert('Erreur lors de la mise à jour');
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                alert('Erreur de connexion au serveur');
+            }
+        }
+
+        // Mettre à jour la classe
+        async function updateClass(studentId, className) {
+            try {
+                const response = await fetch(`${API_URL}/admin/students/${studentId}/class`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ class: className })
+                });
+
+                if (response.ok) {
+                    await loadStudents();
+                } else {
+                    alert('Erreur lors de la mise à jour de la classe');
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        // Voir les détails d'un étudiant
+        function viewStudent(studentId) {
+            const student = allStudents.find(s => s._id === studentId);
+            if (!student) return;
+
+            const child = student.child || {};
+            const parent1 = student.parent1 || {};
+            const parent2 = student.parent2 || {};
+            const auth = student.authorizations || {};
+            const emergencyContacts = student.emergencyContacts || [];
+
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                ${child.photo ? `
+                    <div class="info-section" style="text-align: center; padding: 2rem;">
+                        <img src="${child.photo}" alt="Photo de ${child.firstName} ${child.lastName}" style="width: 150px; height: 150px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);">
+                    </div>
+                ` : ''}
+
+                <div class="info-section">
+                    <h4>Informations de l'enfant</h4>
+                    <div class="info-grid">
+                        <div class="info-item"><label>Nom</label><value>${child.lastName}</value></div>
+                        <div class="info-item"><label>Prénom</label><value>${child.firstName}</value></div>
+                        <div class="info-item"><label>Date de naissance</label><value>${new Date(child.dateOfBirth).toLocaleDateString()}</value></div>
+                        <div class="info-item"><label>Sexe</label><value>${child.gender}</value></div>
+                        <div class="info-item"><label>Adresse</label><value>${child.address || '-'}</value></div>
+                        <div class="info-item"><label>Code postal</label><value>${child.postalCode || '-'}</value></div>
+                        <div class="info-item"><label>Ville</label><value>${child.city || '-'}</value></div>
+                        <div class="info-item"><label>Médecin traitant</label><value>${child.doctorName || '-'}</value></div>
+                    </div>
+                    ${child.observations ? `<div class="info-item" style="margin-top: 1rem;"><label>Observations médicales</label><value>${child.observations}</value></div>` : ''}
+                </div>
+
+                <div class="info-section">
+                    <h4>Responsable légal 1</h4>
+                    <div class="info-grid">
+                        <div class="info-item"><label>Type</label><value>${parent1.parentType || '-'}</value></div>
+                        <div class="info-item"><label>Nom</label><value>${parent1.lastName || '-'}</value></div>
+                        <div class="info-item"><label>Prénom</label><value>${parent1.firstName || '-'}</value></div>
+                        <div class="info-item"><label>Téléphone</label><value>${parent1.mobile || '-'}</value></div>
+                        <div class="info-item"><label>Email</label><value>${parent1.email || '-'}</value></div>
+                        <div class="info-item"><label>Autorité parentale</label><value>${parent1.parentalAuthority || '-'}</value></div>
+                    </div>
+                </div>
+
+                ${parent2.firstName ? `
+                    <div class="info-section">
+                        <h4>Responsable légal 2</h4>
+                        <div class="info-grid">
+                            <div class="info-item"><label>Type</label><value>${parent2.parentType || '-'}</value></div>
+                            <div class="info-item"><label>Nom</label><value>${parent2.lastName || '-'}</value></div>
+                            <div class="info-item"><label>Prénom</label><value>${parent2.firstName || '-'}</value></div>
+                            <div class="info-item"><label>Téléphone</label><value>${parent2.mobile || '-'}</value></div>
+                            <div class="info-item"><label>Email</label><value>${parent2.email || '-'}</value></div>
+                            <div class="info-item"><label>Autorité parentale</label><value>${parent2.parentalAuthority || '-'}</value></div>
+                        </div>
+                    </div>
+                ` : ''}
+
+                <div class="info-section">
+                    <h4>Autorisations</h4>
+                    <div class="info-grid">
+                        <div class="info-item"><label>Sortie seul</label><value>${auth.canLeaveAlone || 'Non'}</value></div>
+                        <div class="info-item"><label>Droits à l'image</label><value>${auth.photoRights || 'Non'}</value></div>
+                        <div class="info-item"><label>Assurance</label><value>${auth.insurance || 'Non'}</value></div>
+                    </div>
+                </div>
+
+                ${emergencyContacts.length > 0 ? `
+                    <div class="info-section">
+                        <h4>Contacts d'urgence</h4>
+                        <div class="info-grid">
+                            ${emergencyContacts.map((contact, i) => `
+                                <div class="info-item"><label>Personne ${i + 1}</label><value>${contact.name} - ${contact.phone}</value></div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                <div class="info-section">
+                    <h4>Tarification</h4>
+                    <div class="info-grid">
+                        <div class="info-item"><label>Type d'adhésion</label><value>${student.pricing?.memberType || '-'}</value></div>
+                        <div class="info-item"><label>Tarif mensuel</label><value>${student.pricing?.monthlyFee || '-'} €</value></div>
+                        <div class="info-item"><label>Mode de paiement</label><value>${student.payment?.method || '-'}</value></div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('modalTitle').textContent = `${child.firstName} ${child.lastName}`;
+            document.getElementById('studentModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('studentModal').classList.remove('active');
+        }
+
+        // Fermer le modal en cliquant en dehors
+        document.getElementById('studentModal').addEventListener('click', (e) => {
+            if (e.target.id === 'studentModal') {
+                closeModal();
+            }
+        });
+
+        // Export to Excel
+        function exportToExcel() {
+            const data = filteredStudents.map(student => {
+                const child = student.child || {};
+                const parent1 = student.parent1 || {};
+                const auth = student.authorizations || {};
+                const age = child.age || `${calculateAge(child.dateOfBirth)} ans`;
+                const hasAllergies = child.observations && child.observations.toLowerCase().includes('allerg');
+
+                return {
+                    'Nom': child.lastName,
+                    'Prénom': child.firstName,
+                    'Âge': age,
+                    'Sexe': child.gender,
+                    'Classe': student.class || 'Non assigné',
+                    'Statut': student.status,
+                    'Adresse': child.address,
+                    'Code Postal': child.postalCode,
+                    'Ville': child.city,
+                    'Médecin': child.doctorName,
+                    'Allergies': hasAllergies ? 'Oui' : 'Non',
+                    'Observations': child.observations || '',
+                    'Responsable 1': `${parent1.firstName} ${parent1.lastName}`,
+                    'Téléphone': parent1.mobile,
+                    'Email': parent1.email,
+                    'Sortie seule': auth.canLeaveAlone || 'Non',
+                    'Droits image': auth.photoRights || 'Non',
+                    'Assurance': auth.insurance || 'Non',
+                    'Type adhésion': student.pricing?.memberType || '',
+                    'Tarif mensuel': student.pricing?.monthlyFee || '',
+                    'Mode paiement': student.payment?.method || ''
+                };
+            });
+
+            const ws = XLSX.utils.json_to_sheet(data);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Étudiants");
+
+            // Auto-size columns
+            const colWidths = Object.keys(data[0] || {}).map(key => ({
+                wch: Math.max(key.length, 15)
+            }));
+            ws['!cols'] = colWidths;
+
+            const fileName = `etudiants_apsf_${new Date().toISOString().split('T')[0]}.xlsx`;
+            XLSX.writeFile(wb, fileName);
+        }
+
+        // Export to PDF
+        function exportToPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('l', 'mm', 'a4'); // Landscape orientation
+
+            // Add title
+            doc.setFontSize(18);
+            doc.text('Liste des Étudiants APSF Culture', 14, 20);
+
+            // Add date
+            doc.setFontSize(11);
+            doc.text(`Exporté le: ${new Date().toLocaleDateString('fr-FR')}`, 14, 28);
+            doc.text(`Total: ${filteredStudents.length} étudiant(s)`, 14, 34);
+
+            // Prepare table data
+            const tableData = filteredStudents.map(student => {
+                const child = student.child || {};
+                const parent1 = student.parent1 || {};
+                const auth = student.authorizations || {};
+                const age = child.age || `${calculateAge(child.dateOfBirth)} ans`;
+                const hasAllergies = child.observations && child.observations.toLowerCase().includes('allerg');
+
+                return [
+                    `${child.firstName} ${child.lastName}`,
+                    age,
+                    child.gender,
+                    student.class || 'Non assigné',
+                    student.status,
+                    hasAllergies ? 'Oui' : 'Non',
+                    auth.photoRights || 'Non',
+                    auth.insurance || 'Non',
+                    `${parent1.firstName || ''} ${parent1.lastName || ''}`.trim(),
+                    parent1.mobile || '-'
+                ];
+            });
+
+            // Add table
+            doc.autoTable({
+                startY: 40,
+                head: [['Nom et Prénom', 'Âge', 'Sexe', 'Classe', 'Statut', 'Allergies', 'Droits image', 'Assurance', 'Responsable', 'Téléphone']],
+                body: tableData,
+                styles: { fontSize: 8 },
+                headStyles: { fillColor: [0, 102, 204], textColor: 255 },
+                alternateRowStyles: { fillColor: [248, 250, 252] },
+                margin: { left: 14, right: 14 }
+            });
+
+            const fileName = `etudiants_apsf_${new Date().toISOString().split('T')[0]}.pdf`;
+            doc.save(fileName);
+        }
+
+        // Export to WhatsApp (vCard format)
+        function exportToWhatsApp() {
+            if (filteredStudents.length === 0) {
+                alert('Aucun étudiant à exporter');
+                return;
+            }
+
+            // Collect unique parent contacts
+            const contacts = new Map();
+
+            filteredStudents.forEach(student => {
+                const child = student.child || {};
+                const parent1 = student.parent1 || {};
+                const parent2 = student.parent2 || {};
+
+                // Add parent 1
+                if (parent1.mobile && parent1.firstName && parent1.lastName) {
+                    const key = parent1.mobile.replace(/\s/g, '');
+                    if (!contacts.has(key)) {
+                        contacts.set(key, {
+                            firstName: parent1.firstName,
+                            lastName: parent1.lastName,
+                            mobile: parent1.mobile,
+                            email: parent1.email || '',
+                            children: []
+                        });
+                    }
+                    contacts.get(key).children.push(`${child.firstName} ${child.lastName}`);
+                }
+
+                // Add parent 2
+                if (parent2.mobile && parent2.firstName && parent2.lastName) {
+                    const key = parent2.mobile.replace(/\s/g, '');
+                    if (!contacts.has(key)) {
+                        contacts.set(key, {
+                            firstName: parent2.firstName,
+                            lastName: parent2.lastName,
+                            mobile: parent2.mobile,
+                            email: parent2.email || '',
+                            children: []
+                        });
+                    }
+                    contacts.get(key).children.push(`${child.firstName} ${child.lastName}`);
+                }
+            });
+
+            // Generate vCard content
+            let vCardContent = '';
+
+            contacts.forEach((contact, phone) => {
+                const childrenNote = contact.children.length > 0
+                    ? `\\nEnfant(s): ${contact.children.join(', ')}`
+                    : '';
+
+                vCardContent += `BEGIN:VCARD\n`;
+                vCardContent += `VERSION:3.0\n`;
+                vCardContent += `FN:${contact.firstName} ${contact.lastName}\n`;
+                vCardContent += `N:${contact.lastName};${contact.firstName};;;\n`;
+                vCardContent += `TEL;TYPE=CELL:${contact.mobile}\n`;
+                if (contact.email) {
+                    vCardContent += `EMAIL:${contact.email}\n`;
+                }
+                vCardContent += `ORG:APSF Culture\n`;
+                vCardContent += `NOTE:Parent APSF Culture${childrenNote}\n`;
+                vCardContent += `END:VCARD\n\n`;
+            });
+
+            // Create and download the vCard file
+            const blob = new Blob([vCardContent], { type: 'text/vcard;charset=utf-8' });
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `contacts_parents_apsf_${new Date().toISOString().split('T')[0]}.vcf`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(url);
+
+            alert(`✅ ${contacts.size} contact(s) exporté(s)!\n\nImportez le fichier .vcf sur votre téléphone:\n• Android: Ouvrez le fichier avec l'app Contacts\n• iPhone: Envoyez-le par email et ouvrez-le\n\nLes contacts apparaîtront automatiquement dans WhatsApp s'ils utilisent l'application.`);
+        }
+
+        // Charger les données au démarrage
+        loadStudents();
+    </script>
+</body>
+</html>
